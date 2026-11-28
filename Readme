@@ -1,0 +1,38 @@
+# Phishing Email Analysis: The "ExecuTalk" Invitation
+
+A training exercise in which I investigated a suspected spear phishing email sent to the CFO of a fictional firm, Imaginary Bank.
+
+## Scenario
+An executive received an invitation, apparently from the board, to install new collaboration software. The software had not been mentioned at the last board meeting, so the email was escalated for review.
+
+**My role:** security analyst
+**Verdict:** phishing. **Quarantine.**
+
+## Findings
+
+| Area | Indicator | Why it matters |
+|---|---|---|
+| Sender | `imaginarybank@gmail[.]org` | External domain posing as the company (`imaginarybank.com`) |
+| Subject and body | Repeated spelling and grammar errors | Unlikely in a genuine board communication |
+| Message | 48-hour expiry, "act quickly" | Creates urgency to discourage verification |
+| Link target | `my[.]site[.]net/pwnexecs/` | Unrelated to the product or company; "pwn" is slang for compromise |
+| Landing page | Login form reached from a "download" option | Likely credential harvesting |
+
+## Social engineering tactics
+- **Targeting:** addressed to the CFO, with a group named "Execs"
+- **False legitimacy:** product branding, copyright notice, options for Mac, Windows and Android
+- **Familiar sign-in:** a "Continue with Google" button
+- **Pressure:** a deadline and an appeal to the team
+
+## Recommended actions
+1. Quarantine the email and block the sender.
+2. Block the URL at the web and email gateways.
+3. Search mail logs for other recipients.
+4. If anyone entered credentials, reset them, revoke active sessions and review sign-in activity.
+5. Alert staff to similar invitations.
+
+## Skills practiced
+Email header analysis, URL inspection, social engineering recognition, incident documentation.
+
+---
+*Based on a fictional course scenario. Indicators are defanged.*
